@@ -58,8 +58,10 @@ Private Sub UserForm_Initialize()
     End With
     '
     Set m_grid = CustomListBox.Init(Me.Frame1)
+    m_grid.BeginUpdate
     ConfigureGridColumns
     PopulateSampleData 2500
+    m_grid.EndUpdate
     '
     CenterFormOnApplication Me
     EnableMouseScroll Me
@@ -124,7 +126,7 @@ Private Sub BuildDemoHeader()
         .Font.Size = 8.25
         .ForeColor = RGB(100, 116, 139)
         .BackStyle = fmBackStyleTransparent
-        .Caption = "Tips: Shift+Click/Drag Cells -> Type + Ctrl+Enter = Multi-Cell Edit | Left Gutter = Select Rows | Click Header = Sort | Ctrl+F = Search | Ctrl+C = Copy"
+        .Caption = "Tips: Drag/Shift+Click -> Type + Ctrl+Enter = Fill | Right-Click = Menu / Pick Color | Ctrl+C/V = Copy/Paste | Ctrl+Z = Undo | Ctrl+F = Search"
     End With
 End Sub
 
@@ -169,6 +171,13 @@ Private Sub ConfigureGridColumns()
         .ConfigureColumn 6, "YoY Delta", 72, fmTextAlignRight, "+0.0%;-0.0%;0.0%", lbColText, True, True
         .ConfigureColumn 7, "Score", 95, fmTextAlignRight, "0.0", lbColDataBar, True, True, RGB(191, 219, 254)
         .ConfigureColumn 8, "Active", 54, fmTextAlignCenter, "", lbColCheckBox, True, True
+        '
+        .SetColumnPickList 3, "AMER - New York;AMER - Chicago;EMEA - London;EMEA - Zurich;APAC - Singapore", False
+        .SetColumnSummary 0, lbSumCustom, "Totals"
+        .SetColumnSummary 1, lbSumCount
+        .SetColumnSummary 5, lbSumSum
+        .SetColumnSummary 7, lbSumAverage
+        .SetColumnSummary 8, lbSumCount
         .EndUpdate
     End With
 End Sub
