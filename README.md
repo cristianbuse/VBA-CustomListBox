@@ -1,4 +1,4 @@
-# VBA-CustomListBox
+# VBA-CustomListBox [![Mentioned in Awesome VBA](https://awesome.re/mentioned-badge.svg)](https://github.com/sancarn/awesome-vba)
 
 A fast, modern, pure-VBA Excel-style data grid for UserForms — packed into **a single class module** ([`src/CustomListBox.cls`](src/CustomListBox.cls)).
 
